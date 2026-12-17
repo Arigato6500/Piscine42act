@@ -1,0 +1,59 @@
+Assignment name  : options
+Expected files   : *.c *.h
+Allowed functions: write
+--------------------------------------------------------------------------------
+
+Escribe un programa que tome un numero indefinido de argumentos que puedan
+considerarse opciones y escriba en la salida estandar una representacion de
+esas opciones como grupos de bytes seguidos de un salto de linea.
+
+Una opcion es un argumento que comienza con '-' y tiene multiples caracteres
+que pueden ser: abcdefghijklmnopqrstuvwxyz
+
+Todas las opciones se almacenan en un solo int y cada opcion representa un bit
+de ese int, almacenado asi:
+
+00000000 00000000 00000000 00000000
+******zy xwvutsrq ponmlkji hgfedcba
+
+Ejecutar el programa sin argumentos o con la bandera '-h' activada debe
+imprimir el uso en la salida estandar, como se muestra en los ejemplos.
+
+Una opcion incorrecta debe imprimir "Invalid Option" seguido de un salto de
+linea.
+
+Examples :
+$>./options
+options: abcdefghijklmnopqrstuvwxyz
+$>./options -abc -ijk
+00000000 00000000 00000111 00000111
+$>./options -z
+00000010 00000000 00000000 00000000
+$>./options -abc -hijk
+options: abcdefghijklmnopqrstuvwxyz
+$>./options -%
+Invalid Option
+$>
+Prototipo / programa
+int main(int argc, char **argv);
+Ejemplos
+Entrada
+./options
+Salida
+options: abcdefghijklmnopqrstuvwxyz
+Entrada
+./options -abc -ijk
+Salida
+00000000 00000000 00000111 00000111
+Entrada
+./options -z
+Salida
+00000010 00000000 00000000 00000000
+Entrada
+./options -abc -hijk
+Salida
+options: abcdefghijklmnopqrstuvwxyz
+Entrada
+./options -%
+Salida
+Invalid Option
