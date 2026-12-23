@@ -87,13 +87,15 @@ def gen_player_achievements() -> None:
 
     p1, p2, p3, p4 = set(), set(), set(), set()
     tup = p1, p2, p3, p4
-
+    # Set archivements
     for player in tup:
         for wich in minecraft_advancements:
             if (random.randrange(0, 11) > 9):
                 player.add(wich)
+    # Print players archivements
     for i in range(len(tup)):
         print(F"Player{i}: {tup[i]}\n")
+    # Print archivements records
     print("Common achievements: ", end="")
     print(f"{tup[0] & tup[1] & tup[2] & tup[3]}\n")
     print(f"Only 1 has: {tup[0] - (tup[1] | tup[2] | tup[3])}")
